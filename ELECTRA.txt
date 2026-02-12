@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Για το Ηλεκτράκι ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Comfortaa:wght@300;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comfortaa', sans-serif;
+            overflow: hidden; /* Για να μη φεύγουν τα γραφικά */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- Screens --- */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex; /* Flex για κεντράρισμα */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .hidden {
+            display: none !important;
+            opacity: 0;
+        }
+
+        /* --- Screen 1: The Question --- */
+        #start-screen {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        /* --- Screen 2: YES --- */
+        #yes-screen {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+        }
+
+        /* --- Screen 3: NO --- */
+        #no-screen {
+            background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+            color: white;
+        }
+
+        /* --- Typography --- */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            color: #d6336c;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.7);
+            z-index: 10;
+            margin: 20px;
+        }
+        
+        #no-screen h1 {
+            color: #a8a8a8;
+            text-shadow: none;
+        }
+
+        #yes-screen h1 {
+            color: #fff;
+            font-size: 4em;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- Buttons --- */
+        .btn-container {
+            margin-top: 30px;
+            z-index: 10;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 0 15px;
+            font-family: 'Pacifico', cursive;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-no {
+            background-color: #fff;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Background Floating Elements (Emoji) --- */
+        .emoji-bg {
+            position: absolute;
+            font-size: 2rem;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="start-screen" class="screen">
+        <h1>Do you want to be my valentine<br>Ηλεκτράκι;</h1>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="showLove()">YES</button>
+            <button class="btn-no" onclick="showSadness()">NO</button>
+        </div>
+        </div>
+
+    <div id="yes-screen" class="screen hidden">
+        <h1>ΣΕ ΑΓΑΠΑΩ ΠΟΛΥ! ❤️</h1>
+        </div>
+
+    <div id="no-screen" class="screen hidden">
+        <h1>...γιατί; 😢</h1>
+        </div>
+
+    <script>
+        // --- Logic to switch screens ---
+        
+        function showLove() {
+            document.getElementById('start-screen').classList.add('hidden');
+            const yesScreen = document.getElementById('yes-screen');
+            yesScreen.classList.remove('hidden');
+            
+            // Generate Happy Emojis specifically for this screen
+            createFloatingEmojis(yesScreen, ['🧸', '❤️', '😍', '💍', '💘'], 50);
+        }
+
+        function showSadness() {
+            document.getElementById('start-screen').classList.add('hidden');
+            const noScreen = document.getElementById('no-screen');
+            noScreen.classList.remove('hidden');
+            
+            // Generate Sad Emojis specifically for this screen
+            createFloatingEmojis(noScreen, ['🧸', '💔', '😢', '🌧️', '🥺'], 30);
+        }
+
+        // --- Logic to create floating background graphics ---
+
+        function createFloatingEmojis(container, emojiList, count) {
+            // Clear existing first just in case
+            const existing = container.querySelectorAll('.emoji-bg');
+            existing.forEach(e => e.remove());
+
+            for (let i = 0; i < count; i++) {
+                const span = document.createElement('span');
+                span.classList.add('emoji-bg');
+                span.innerText = emojiList[Math.floor(Math.random() * emojiList.length)];
+                
+                // Randomize position and speed
+                span.style.left = Math.random() * 100 + '%';
+                span.style.fontSize = (Math.random() * 2 + 1) + 'rem'; // Random size
+                span.style.animationDuration = (Math.random() * 5 + 5) + 's'; // Slow or fast
+                span.style.animationDelay = (Math.random() * 5) + 's';
+                
+                container.appendChild(span);
+            }
+        }
+
+        // Initialize Start Screen Graphics (Roses & Happy Bears)
+        const startScreen = document.getElementById('start-screen');
+        createFloatingEmojis(startScreen, ['🌹', '🧸', '✨', '🌸'], 40);
+
+    </script>
+</body>
+</html>
